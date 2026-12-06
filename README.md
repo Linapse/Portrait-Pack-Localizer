@@ -11,7 +11,7 @@
 > An add-on mod for Unity Mod Manager for **Pathfinder: Kingmaker**
 > (Owlcat Games, Definitive Edition).
 
-📦 Nexus Mods page: `NEXUS_MOD_URL`
+📦 Nexus Mods page: `[Portrait Pack Localizer](https://www.nexusmods.com/pathfinderkingmaker/mods/473)`
 
 ## 🐛 The Problem
 Portrait packs use **English folder names**, but Custom Companion and NPC Portraits
