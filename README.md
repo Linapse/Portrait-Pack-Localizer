@@ -30,7 +30,7 @@ on any game language. **Nothing is deleted** — the English folders stay in pla
 ## ⭐ Features
 - One button in the UMM window (`Ctrl+F10`).
 - Game language detected automatically; manual selection available.
-- Mod UI in the game language: EN, RU, FR, DE, zhCN, zhTW.
+- Mod UI in the game language: EN, RU, FR, DE, zhCN, jaJP.
 - Handles both folders: `Portraits` (companions) and `Portraits - All Additions` (NPCs).
 - Creates missing folders; optional overwrite of existing images.
 - Report + log files; manual overrides for rare unmatched folders.
