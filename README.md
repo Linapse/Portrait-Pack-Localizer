@@ -11,7 +11,7 @@
 > An add-on mod for Unity Mod Manager for **Pathfinder: Kingmaker**
 > (Owlcat Games, Definitive Edition).
 
-📦 Nexus Mods page: `[Portrait Pack Localizer](https://www.nexusmods.com/pathfinderkingmaker/mods/473)`
+📦 Nexus Mods page: [Portrait Pack Localizer](https://www.nexusmods.com/pathfinderkingmaker/mods/473)
 
 ## 🐛 The Problem
 Portrait packs use **English folder names**, but Custom Companion and NPC Portraits
@@ -34,7 +34,6 @@ on any game language. **Nothing is deleted** — the English folders stay in pla
 - Handles both folders: `Portraits` (companions) and `Portraits - All Additions` (NPCs).
 - Creates missing folders; optional overwrite of existing images.
 - Report + log files; manual overrides for rare unmatched folders.
-- Tested on Russian and French — works.
 
 ## 🧩 Which Packs Work
 Any pack or single portrait mod built for the **mod 100 folder structure**:
@@ -76,8 +75,8 @@ C:\Program Files (x86)\Steam\steamapps\common\Pathfinder Kingmaker\Mods
 ## 🎮 Usage
 1. Extract your portrait pack so the character folders lie **directly** in:
 ```text
-%userprofile%\AppData\LocalLow\Owlcat Games\Pathfinder Kingmaker\Portraits - All Additions   (NPCs)
-%userprofile%\AppData\LocalLow\Owlcat Games\Pathfinder Kingmaker\Portraits                   (companions)
+%userprofile%\AppData\LocalLow\Owlcat Games\Pathfinder Kingmaker\Portraits - All Additions (NPCs)
+%userprofile%\AppData\LocalLow\Owlcat Games\Pathfinder Kingmaker\Portraits (companions)
 ```
    💡 Copy the path, paste it into the Windows Explorer address bar and hit `Enter` —
    `%userprofile%` opens the correct folder on any computer.
@@ -105,17 +104,8 @@ For rare folders that did not match automatically, use
 }
 ```
 
-## 🙏 Credits
-- **[Custom Companion and NPC Portraits](https://www.nexusmods.com/pathfinderkingmaker/mods/100)**
-  by **edvin76** and **Akintos47** — the base mod this add-on works with.
-- **The authors of the portrait packs** — for the packs this mod localizes.
-- **Александр (Alexandr)** — Portrait Pack Localizer.
-
-Independent add-on, not a fork: no code or assets from the base mod are used
-(the base mod has been inactive since July 2026).
-
 🤖 **AI disclosure:** the code of this mod was written by an AI assistant
-(`AI_MODEL_NAME`). No AI-generated images are included — the mod ships no portraits.
+(Qwen4-Max).
 
 ## 📄 License
 Released under the **[MIT License](https://opensource.org/licenses/MIT)**.
