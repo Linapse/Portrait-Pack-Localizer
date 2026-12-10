@@ -45,12 +45,6 @@ namespace PortraitPackLocalizer
         public static void Log(string s)
         {
             try { if (Logger != null) Logger.Log(s); } catch { }
-            try
-            {
-                File.AppendAllText(Path.Combine(Application.persistentDataPath, "PortraitPackLocalizer_log.txt"),
-                    DateTime.Now.ToString("HH:mm:ss ") + s + Environment.NewLine);
-            }
-            catch { }
         }
 
         private static string GameLocale()
@@ -75,6 +69,9 @@ namespace PortraitPackLocalizer
                             case "german": _gameLocale = "deDE"; return _gameLocale;
                             case "french": _gameLocale = "frFR"; return _gameLocale;
                             case "english": _gameLocale = "enGB"; return _gameLocale;
+                            case "spanish": _gameLocale = "esES"; return _gameLocale;
+                            case "portuguese": case "brazilianportuguese": _gameLocale = "ptBR"; return _gameLocale;
+                            case "japanese": _gameLocale = "jaJP"; return _gameLocale;
                             case "simplifiedchinese": case "chinese": _gameLocale = "zhCN"; return _gameLocale;
                             case "traditionalchinese": _gameLocale = "zhTW"; return _gameLocale;
                         }
@@ -118,14 +115,13 @@ namespace PortraitPackLocalizer
             var cur = Loc.Load(Path.Combine(locDir, locale + ".json"));
             if (cur.Count == 0) { _status = string.Format(Ui.Get(ui, "errLocale"), locale); return; }
             _report = Localizer.Run(data, en, cur, locale, _overwrite);
-            try { File.WriteAllText(Path.Combine(data, "PortraitPackLocalizer_report.txt"), _report); } catch { }
             _status = string.Format(Ui.Get(ui, "done"), locale);
         }
     }
 
     public static class Ui
     {
-        private static readonly string[] Locales = { "enGB", "ruRU", "frFR", "deDE", "zhCN", "zhTW" };
+        private static readonly string[] Locales = { "enGB", "ruRU", "frFR", "deDE", "zhCN", "zhTW", "esES", "ptBR", "jaJP" };
         private static readonly Dictionary<string, string[]> T = new Dictionary<string, string[]>();
         private static void Add(string key, params string[] vals) { T[key] = vals; }
 
@@ -137,98 +133,83 @@ namespace PortraitPackLocalizer
                 "Copier les dossiers de portraits anglais vers la langue du jeu",
                 "Englische Porträt-Ordner in die Spielsprache übertragen",
                 "将英文肖像文件夹转换为游戏语言",
-                "將英文肖像資料夾轉換為遊戲語言");
-            Add("lang", "Language:", "Язык:", "Langue :", "Sprache:", "语言：", "語言：");
-            Add("auto", "auto", "авто", "auto", "auto", "自动", "自動");
+                "將英文肖像資料夾轉換為遊戲語言",
+                "Copiar las carpetas de retratos en inglés al idioma del juego",
+                "Copiar pastas de retratos em inglês para o idioma do jogo",
+                "英語のポートレートフォルダをゲームの言語に変換");
+            Add("lang", "Language:", "Язык:", "Langue :", "Sprache:", "语言：", "語言：", "Idioma:", "Idioma:", "言語：");
+            Add("auto", "auto", "авто", "auto", "auto", "自动", "自動", "auto", "auto", "自動");
             Add("overwrite",
                 " Overwrite existing images",
                 " Перезаписывать уже существующие картинки",
                 " Écraser les images existantes",
                 " Vorhandene Bilder überschreiben",
                 " 覆盖已有图片",
-                " 覆寫現有圖片");
+                " 覆寫現有圖片",
+                " Sobrescribir imágenes existentes",
+                " Substituir imagens existentes",
+                " 既存の画像を上書き");
             Add("button",
                 "Localize portrait packs",
                 "Локализовать паки портретов",
                 "Localiser les packs de portraits",
                 "Porträt-Packs lokalisieren",
                 "本地化肖像包",
-                "本地化肖像包");
+                "本地化肖像包",
+                "Localizar packs de retratos",
+                "Localizar pacotes de retratos",
+                "ポートレートパックをローカライズ");
             Add("init",
                 "Recommended: press 'Create all NPC portrait dirs' in the base mod first, then press the button below.",
                 "Рекомендуется: сначала нажми «Create all NPC portrait dirs» в оригинальном моде, потом кнопку ниже.",
                 "Recommandé : appuyez d'abord sur « Create all NPC portrait dirs » dans le mod d'origine, puis sur le bouton ci-dessous.",
                 "Empfohlen: Drücke zuerst 'Create all NPC portrait dirs' im Original-Mod, dann den Button unten.",
                 "建议：先在原模组中点击「Create all NPC portrait dirs」，再点击下方按钮。",
-                "建議：先在原模組中點擊「Create all NPC portrait dirs」，再點擊下方按鈕。");
+                "建議：先在原模組中點擊「Create all NPC portrait dirs」，再點擊下方按鈕。",
+                "Recomendado: pulsa primero 'Create all NPC portrait dirs' en el mod base y luego el botón de abajo.",
+                "Recomendado: pressione primeiro 'Create all NPC portrait dirs' no mod base e depois o botão abaixo.",
+                "推奨：先にベースMODで「Create all NPC portrait dirs」を押してから、下のボタンを押してください。");
             Add("errEn",
-                "Failed to read enGB.json. See PortraitPackLocalizer_log.txt.",
-                "Не прочитан enGB.json. Смотри PortraitPackLocalizer_log.txt.",
-                "Impossible de lire enGB.json. Voir PortraitPackLocalizer_log.txt.",
-                "enGB.json konnte nicht gelesen werden. Siehe PortraitPackLocalizer_log.txt.",
-                "无法读取 enGB.json。请查看 PortraitPackLocalizer_log.txt。",
-                "無法讀取 enGB.json。請查看 PortraitPackLocalizer_log.txt。");
+                "Failed to read enGB.json. See Unity Mod Manager log.",
+                "Не прочитан enGB.json. Смотри лог Unity Mod Manager.",
+                "Impossible de lire enGB.json. Voir le journal Unity Mod Manager.",
+                "enGB.json konnte nicht gelesen werden. Siehe Unity Mod Manager-Log.",
+                "无法读取 enGB.json。请查看 Unity Mod Manager 日志。",
+                "無法讀取 enGB.json。請查看 Unity Mod Manager 日誌。",
+                "No se pudo leer enGB.json. Consulta el registro de Unity Mod Manager.",
+                "Falha ao ler enGB.json. Veja o log do Unity Mod Manager.",
+                "enGB.json を読み込めません。Unity Mod Manager のログを確認してください。");
             Add("errPick",
                 "Language not detected or English. Pick a language above.",
                 "Язык не определён или английский. Выбери язык кнопками выше.",
                 "Langue non détectée ou anglais. Choisissez une langue ci-dessus.",
                 "Sprache nicht erkannt oder Englisch. Wähle oben eine Sprache.",
                 "未检测到语言或为英语。请在上方选择语言。",
-                "未偵測到語言或為英語。請在上方選擇語言。");
+                "未偵測到語言或為英語。請在上方選擇語言。",
+                "Idioma no detectado o inglés. Elige un idioma arriba.",
+                "Idioma não detectado ou inglês. Escolha um idioma acima.",
+                "言語を検出できないか英語です。上で言語を選択してください。");
             Add("errLocale",
-                "Failed to read {0}.json. See PortraitPackLocalizer_log.txt.",
-                "Не прочитан {0}.json. Смотри PortraitPackLocalizer_log.txt.",
-                "Impossible de lire {0}.json. Voir PortraitPackLocalizer_log.txt.",
-                "{0}.json konnte nicht gelesen werden. Siehe PortraitPackLocalizer_log.txt.",
-                "无法读取 {0}.json。请查看 PortraitPackLocalizer_log.txt。",
-                "無法讀取 {0}.json。請查看 PortraitPackLocalizer_log.txt。");
+                "Failed to read {0}.json. See Unity Mod Manager log.",
+                "Не прочитан {0}.json. Смотри лог Unity Mod Manager.",
+                "Impossible de lire {0}.json. Voir le journal Unity Mod Manager.",
+                "{0}.json konnte nicht gelesen werden. Siehe Unity Mod Manager-Log.",
+                "无法读取 {0}.json。请查看 Unity Mod Manager 日志。",
+                "無法讀取 {0}.json。請查看 Unity Mod Manager 日誌。",
+                "No se pudo leer {0}.json. Consulta el registro de Unity Mod Manager.",
+                "Falha ao ler {0}.json. Veja o log do Unity Mod Manager.",
+                "{0}.json を読み込めません。Unity Mod Manager のログを確認してください。");
             Add("done",
-                "Done. Language: {0}. Report below and in PortraitPackLocalizer_report.txt",
-                "Готово. Язык: {0}. Отчёт ниже и в PortraitPackLocalizer_report.txt",
-                "Terminé. Langue : {0}. Rapport ci-dessous et dans PortraitPackLocalizer_report.txt",
-                "Fertig. Sprache: {0}. Bericht unten und in PortraitPackLocalizer_report.txt",
-                "完成。语言：{0}。报告见下方及 PortraitPackLocalizer_report.txt",
-                "完成。語言：{0}。報告見下方及 PortraitPackLocalizer_report.txt");
-            Add("error", "Error: ", "Ошибка: ", "Erreur : ", "Fehler: ", "错误：", "錯誤：");
-            Add("rLang", "Language: {0}", "Язык: {0}", "Langue : {0}", "Sprache: {0}", "语言：{0}", "語言：{0}");
-            Add("rCopied",
-                "  files copied: {0} (folders: {1}), skipped existing: {2}",
-                "  скопировано файлов: {0} (папок: {1}), пропущено существующих: {2}",
-                "  fichiers copiés : {0} (dossiers : {1}), existants ignorés : {2}",
-                "  Dateien kopiert: {0} (Ordner: {1}), vorhandene übersprungen: {2}",
-                "  已复制文件：{0}（文件夹：{1}），跳过已有：{2}",
-                "  已複製檔案：{0}（資料夾：{1}），跳過現有：{2}");
-            Add("rCreated",
-                "  folders created: ", "  создано папок: ", "  dossiers créés : ",
-                "  Ordner erstellt: ", "  新建文件夹：", "  新建資料夾：");
-            Add("rUnmatched",
-                "  no match (custom/non-game names): ",
-                "  без соответствия (кастомные/неигровые имена): ",
-                "  sans correspondance (noms personnalisés/hors jeu) : ",
-                "  keine Zuordnung (eigene/Nicht-Spiel-Namen): ",
-                "  无匹配（自定义/非游戏名称）：",
-                "  無相符（自訂/非遊戲名稱）：");
-            Add("rTotal",
-                "TOTAL: files {0}, folders {1}, skipped {2}, created {3}",
-                "ИТОГО: файлов {0}, папок {1}, пропущено {2}, создано {3}",
-                "TOTAL : fichiers {0}, dossiers {1}, ignorés {2}, créés {3}",
-                "GESAMT: Dateien {0}, Ordner {1}, übersprungen {2}, erstellt {3}",
-                "总计：文件 {0}，文件夹 {1}，跳过 {2}，新建 {3}",
-                "總計：檔案 {0}，資料夾 {1}，跳過 {2}，新建 {3}");
-            Add("rHint",
-                "If new folders are not picked up: press 'Create all NPC portrait dirs' in the base mod and run again.",
-                "Если новые папки не подхватились: нажми «Create all NPC portrait dirs» в оригинальном моде и повтори.",
-                "Si les nouveaux dossiers ne sont pas reconnus : appuyez sur « Create all NPC portrait dirs » dans le mod d'origine et relancez.",
-                "Falls neue Ordner nicht erkannt werden: 'Create all NPC portrait dirs' im Original-Mod drücken und erneut ausführen.",
-                "若新文件夹未生效：请在原模组中点击「Create all NPC portrait dirs」后重试。",
-                "若新資料夾未生效：請在原模組中點擊「Create all NPC portrait dirs」後重試。");
-            Add("rOverrides",
-                "Manual mapping: PortraitPackLocalizer_overrides.json, format \"English Name\": \"Folder name\".",
-                "Ручные соответствия: PortraitPackLocalizer_overrides.json, формат \"English Name\": \"Имя папки\".",
-                "Correspondances manuelles : PortraitPackLocalizer_overrides.json, format \"English Name\": \"Nom du dossier\".",
-                "Manuelle Zuordnung: PortraitPackLocalizer_overrides.json, Format \"English Name\": \"Ordnername\".",
-                "手动映射：PortraitPackLocalizer_overrides.json，格式 \"English Name\": \"文件夹名\"。",
-                "手動對應：PortraitPackLocalizer_overrides.json，格式 \"English Name\": \"資料夾名\"。");
+                "Done. Language: {0}. Report below.",
+                "Готово. Язык: {0}. Отчёт ниже.",
+                "Terminé. Langue : {0}. Rapport ci-dessous.",
+                "Fertig. Sprache: {0}. Bericht unten.",
+                "完成。语言：{0}。报告见下方。",
+                "完成。語言：{0}。報告見下方。",
+                "Hecho. Idioma: {0}. Informe abajo.",
+                "Concluído. Idioma: {0}. Relatório abaixo.",
+                "完了。言語：{0}。レポートは下にあります。");
+            Add("error", "Error: ", "Ошибка: ", "Erreur : ", "Fehler: ", "错误：", "錯誤：", "Error: ", "Erro: ", "エラー：");
         }
 
         public static string Get(string locale, string key)

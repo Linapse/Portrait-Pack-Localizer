@@ -8,7 +8,7 @@
     <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
     <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
     <NoStdLib>true</NoStdLib>
-    <KingmakerPath Condition="'$(KingmakerPath)'==''">E:\Games\Steam\steamapps\common\Pathfinder Kingmaker</KingmakerPath>
+    <KingmakerPath Condition="'$(KingmakerPath)'==''">C:\Program Files (x86)\Steam\steamapps\common\Pathfinder Kingmaker</KingmakerPath>
     <Managed>$(KingmakerPath)\Kingmaker_Data\Managed</Managed>
     <FrameworkPathOverride>$(Managed)</FrameworkPathOverride>
   </PropertyGroup>
