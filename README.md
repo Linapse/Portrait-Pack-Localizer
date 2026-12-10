@@ -67,6 +67,6 @@ Run `build.bat` — it finds the game automatically and compiles against the gam
 own DLLs. No NuGet, no extra downloads.
 
 ## 📄 License
-This mod is distributed under the **[MIT License](https://opensource.org/licenses/MIT)**.
+This mod is distributed under the **[GNU GPL-3.0 License](https://www.gnu.org/licenses/gpl-3.0.en.html)**.
 
 🤖 **AI disclosure:** this mod was developed with the help of an AI assistant (Qwen4-Max).
